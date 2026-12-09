@@ -10,7 +10,11 @@ import secrets
 
 load_dotenv()
 
-app = flask.Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="../templates",
+    static_folder=None
+)
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
