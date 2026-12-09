@@ -14,6 +14,10 @@ app = flask.Flask(__name__)
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY não configurada")
+
+
 def conectar():
     return psycopg2.connect(
         os.getenv("DATABASE_URL"),
@@ -376,4 +380,5 @@ def alterar_senha():
             conn.close()
     return render_template("index.html")
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
