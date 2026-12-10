@@ -27,12 +27,11 @@
         </div>
 
         <form action="{{ url_for('login') }}" method="POST" novalidate>
-            <div class="quadradologin"></div>
             <input
                 type="email"
                 id="loginemail"
                 name="loginemail"
-                placeholder="Digite seu E-mail"
+                placeholder="Informe seu E-mail"
                 required>
 
             <input
@@ -54,7 +53,7 @@
             </button>
 
         </form>
-        </form>
+
         <script>
             document.querySelectorAll(".notificacao").forEach((notificacao) => {
 

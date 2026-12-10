@@ -13,38 +13,29 @@ html, body {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #a0b1bd);
+    background: url("../img/fundo\ cadastro.jpg") center center/cover no-repeat fixed;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-body {
-    background: url("../img/fundo\ cadastro.jpg") center center/cover no-repeat fixed;
-}
-
-
 h3 {
     color: rgb(99, 86, 79);
     font-size: 30px;
-    margin-bottom: 30px;    
+    margin-bottom: 30px;
     text-align: center;
 }
 
-
-
 p {
-    color:  rgb(235, 177, 143);
+    color: rgb(235, 177, 143);
     font-weight: bold;
     text-align: center;
 }
 
-
-
 form {
     background-color: #686868;
 
-    width: clamp(280px, 35vw, 450px);
+    width: clamp(280px, 35vw, 400px);
     min-height: 250px;
 
     padding: 35px 40px;
@@ -52,7 +43,7 @@ form {
     border-radius: 20px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 
-    margin: 15vh auto 0;
+    margin: 25vh auto 0;
 
     display: flex;
     flex-direction: column;
@@ -60,8 +51,6 @@ form {
     justify-content: center;
     gap: 12px;
 }
-
-
 
 input[type="email"],
 input[type="password"] {
@@ -80,7 +69,6 @@ input[type="password"] {
     transition: all 0.3s ease;
 }
 
-
 input[type="email"]:focus,
 input[type="password"]:focus {
     outline: none;
@@ -88,93 +76,49 @@ input[type="password"]:focus {
     box-shadow: 0 0 8px rgba(0, 120, 215, 0.4);
 }
 
-
-
-.enviarcadastro {
+.enviarcadastro,
+.jateracc {
     position: static;
+    display: block;
 
-    width: 100%;
-    max-width: 150px;
-    min-height: 40px;
+    width: 180px;
+    max-width: 100%;
+    height: 40px;
 
-    margin: 5px auto 0;
+    margin: 0 auto;
+    padding: 0 15px;
 
     background-color: #a0b1bd;
-    color: rgb(33, 9, 248);
+    color: rgb(0, 0, 0);
 
     border: none;
     border-radius: 8px;
 
-    padding: 10px;
-
+    font-family: inherit;
     font-size: 14px;
     font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: none;
+    white-space: nowrap;
 
     cursor: pointer;
 
     transition: background-color 0.3s, transform 0.3s;
-    white-space: nowrap;
 }
 
-.enviarcadastro:hover {
-    background-color: #a0b1bd;
-    transform: translateY(-2px);
+form a {
+    text-decoration: none;
 }
 
-
-
-.voltar {
-    display: block;
-
-    width: 100px;
-    min-height: 40px;
-
-    margin: 20px auto 0;
-
-    background-color: #f15f6b;
-    color: #00ffc8;
-
-    border: none;
-    border-radius: 8px;
-
-    padding: 10px 20px;
-
-    font-size: 15px;
-    cursor: pointer;
+.enviarcadastro {
+    margin-top: 5px;
 }
 
-.voltar:hover {
-    background-color: #ff0015;
-}
-
-.jateracc {
-    position: static;
-
-    width: 100%;
-    max-width: 180px;
-    min-height: 38px;
-
-    margin: 0 auto;
-
-    background-color: #a0b1bd;
-    color: rgb(33, 9, 248);
-
-    border: 1px solid #a0b1bd;
-    border-radius: 8px;
-
-    padding: 9px 15px;
-
-    font-size: 13px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.3s ease;
-}
-
+.enviarcadastro:hover,
 .jateracc:hover {
     background-color: #a0b1bd;
-    color: #2109f8;
+    transform: translateY(-2px);
 }
 
 .notificacoes {

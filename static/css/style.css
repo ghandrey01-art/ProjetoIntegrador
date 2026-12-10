@@ -292,7 +292,7 @@ body {
     width: clamp(18rem, 30vw, 30rem);
     height: calc(78vh - 65px);
 
-    background-color: #686868;
+    background-color: #858585;
     border-radius: 1.25rem;
 
     overflow-y: auto;
@@ -376,7 +376,7 @@ body {
     height: 5.5rem;
     max-height: 9rem;
 
-    background-color: #686868;
+    background-color: #858585;
     color: #ffffff;
 
     border: none;
