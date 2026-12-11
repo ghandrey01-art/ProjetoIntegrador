@@ -90,8 +90,9 @@
             </div>
         <form method="POST" action="{{ url_for('conversa') }}" novalidate>
             <input type="hidden" name="id_conversa" value="{{ conversa_ativa }}">
+            <input type="hidden" name="contexto_slide" id="contextoSlide">
             <div class="chat">
-                <textarea name="chat" placeholder="Escreva sua mensagem aqui." rows="1" required></textarea>
+                <textarea name="chat" placeholder="Escreva sua mensagem aqui." rows="1" maxlength="1000" required></textarea>
                 <button class="botaoenviar" type="submit">
                     <img src="{{ url_for('static', filename='img/enviar.avif') }}" alt="Enviar">
                 </button>
@@ -108,48 +109,929 @@
                 <
             </button>
 
-            <nav class="menu-conteudos" aria-label="Material de apoio">
+            <nav class="menu-conteudos" aria-label="Sumário dos conteúdos">
                 <h3>Conteúdos</h3>
 
-                <details class="grupo" open>
-                    <summary>Fundamentos</summary>
-                    <button class="menu-item ativo" type="button" data-alvo="conteudo-intro">O que é cibersegurança</button>
-                </details>
+                <div class="grupo" id="grupoFundamentos">
+                    <button class="categoria-item" id="botaoFundamentos" type="button"
+                            aria-pressed="false" aria-controls="topicosFundamentos">
+                        Fundamentos
+                    </button>
 
-                <details class="grupo">
-                    <summary>Ameaças</summary>
-                    <button class="menu-item" type="button" data-alvo="conteudo-phishing">Phishing</button>
-                    <button class="menu-item" type="button" data-alvo="conteudo-malware">Malware</button>
-                </details>
+                    <div class="grupo-itens" id="topicosFundamentos" hidden>
+                        <button
+                            class="menu-item ativo"
+                            type="button"
+                            data-topico="ciberseguranca"
+                            aria-current="page">
+                            <span class="menu-item-titulo">O que é cibersegurança?</span>
+                            <span class="menu-item-descricao">Conceitos, objetivos e importância.</span>
+                        </button>
 
-                <details class="grupo">
-                    <summary>Defesa</summary>
-                    <button class="menu-item" type="button" data-alvo="conteudo-senhas">Senhas seguras</button>
-                    <button class="menu-item" type="button" data-alvo="conteudo-redes">Segurança de redes</button>
-                </details>
+                        <button
+                            class="menu-item"
+                            type="button"
+                            data-topico="senhas">
+                            <span class="menu-item-titulo">Senhas e autenticação</span>
+                            <span class="menu-item-descricao">Como proteger suas contas e acessos.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grupo" data-categoria="ameacas">
+                    <button class="categoria-item" type="button" data-botao-categoria="ameacas" aria-pressed="false">
+                        Ameaças e ataques cibernéticos
+                    </button>
+                    <div class="grupo-itens" data-lista-categoria="ameacas" hidden>
+                        <button class="menu-item" type="button" data-topico="phishing"><span class="menu-item-titulo">Phishing</span><span class="menu-item-descricao">Identifique mensagens e páginas falsas.</span></button>
+                        <button class="menu-item" type="button" data-topico="malware"><span class="menu-item-titulo">Malware</span><span class="menu-item-descricao">Conheça os principais programas maliciosos.</span></button>
+                        <button class="menu-item" type="button" data-topico="ransomware"><span class="menu-item-titulo">Ransomware</span><span class="menu-item-descricao">Entenda o sequestro digital de arquivos.</span></button>
+                        <button class="menu-item" type="button" data-topico="engenharia-social"><span class="menu-item-titulo">Engenharia social</span><span class="menu-item-descricao">Como golpes exploram a confiança humana.</span></button>
+                    </div>
+                </div>
+
+                <div class="grupo" data-categoria="protecao">
+                    <button class="categoria-item" type="button" data-botao-categoria="protecao" aria-pressed="false">
+                        Proteção e prevenção
+                    </button>
+                    <div class="grupo-itens" data-lista-categoria="protecao" hidden>
+                        <button class="menu-item" type="button" data-topico="atualizacoes"><span class="menu-item-titulo">Atualizações e correções</span><span class="menu-item-descricao">Reduza riscos mantendo sistemas atualizados.</span></button>
+                        <button class="menu-item" type="button" data-topico="backups"><span class="menu-item-titulo">Backups e recuperação</span><span class="menu-item-descricao">Tenha cópias para recuperar seus dados.</span></button>
+                        <button class="menu-item" type="button" data-topico="navegacao-segura"><span class="menu-item-titulo">Navegação segura</span><span class="menu-item-descricao">Reconheça riscos ao acessar sites e links.</span></button>
+                        <button class="menu-item" type="button" data-topico="dispositivos"><span class="menu-item-titulo">Proteção de dispositivos</span><span class="menu-item-descricao">Cuide de computadores e celulares.</span></button>
+                    </div>
+                </div>
+
+                <div class="grupo" data-categoria="redes">
+                    <button class="categoria-item" type="button" data-botao-categoria="redes" aria-pressed="false">
+                        Redes e infraestrutura
+                    </button>
+                    <div class="grupo-itens" data-lista-categoria="redes" hidden>
+                        <button class="menu-item" type="button" data-topico="fundamentos-redes"><span class="menu-item-titulo">Como funcionam as redes</span><span class="menu-item-descricao">Entenda dispositivos e comunicação.</span></button>
+                        <button class="menu-item" type="button" data-topico="ip-dns"><span class="menu-item-titulo">IP e DNS</span><span class="menu-item-descricao">Conheça endereços e resolução de nomes.</span></button>
+                        <button class="menu-item" type="button" data-topico="roteadores-firewalls"><span class="menu-item-titulo">Roteadores e firewalls</span><span class="menu-item-descricao">Veja como o tráfego pode ser controlado.</span></button>
+                        <button class="menu-item" type="button" data-topico="wifi-seguro"><span class="menu-item-titulo">Segurança em redes Wi-Fi</span><span class="menu-item-descricao">Proteja redes sem fio e seus dispositivos.</span></button>
+                    </div>
+                </div>
             </nav>
 
-            <section class="content">
-                <article class="conteudo" id="conteudo-intro">
-                    <h2>O que é cibersegurança</h2>
-                    <p>conteudo</p>
-                </article>
+            <section class="content" aria-label="Conteúdo da aula">
+                <div class="slides-aula" id="slidesAula" data-categoria="fundamentos" hidden>
+                    <article class="slide-conteudo" data-categoria="fundamentos" data-topico="ciberseguranca" data-topico-titulo="O que é cibersegurança?" data-slide="1">
+                        <span class="slide-categoria">FUNDAMENTOS</span>
+                        <h2>O que é cibersegurança?</h2>
+                        <p class="slide-introducao">Vivemos conectados: usamos celulares, computadores, aplicativos, redes sociais e serviços bancários digitais. Proteger tudo isso faz parte da cibersegurança.</p>
+                        <h3>Entendendo o conceito</h3>
+                        <p>Cibersegurança é o conjunto de práticas, tecnologias e medidas utilizadas para proteger dispositivos, sistemas, redes e informações contra acessos não autorizados, danos, interrupções e ataques digitais. Ela não depende apenas de ferramentas: as escolhas e os hábitos das pessoas também fazem parte da proteção.</p>
+                        <ul>
+                            <li><strong>Pessoas:</strong> usuários que conhecem os riscos e adotam bons hábitos no dia a dia.</li>
+                            <li><strong>Processos:</strong> regras e procedimentos para lidar com acessos, dados e incidentes.</li>
+                            <li><strong>Tecnologia:</strong> ferramentas como antivírus, firewalls, criptografia e atualizações.</li>
+                        </ul>
+                        <h3>Por que isso é importante hoje?</h3>
+                        <p>Quase tudo o que fazemos passou para o ambiente digital: pagamos contas, estudamos, trabalhamos e nos comunicamos online. Isso aumenta a quantidade de dados em circulação e também o interesse de criminosos em obtê-los, seja para aplicar golpes, seja para extorquir pessoas e empresas.</p>
+                        <div class="destaque-conteudo">
+                            <strong>Em outras palavras:</strong>
+                            <p>cibersegurança é proteger o que fazemos, armazenamos e compartilhamos no ambiente digital.</p>
+                        </div>
+                    </article>
 
-                <article class="conteudo" id="conteudo-phishing" hidden>
-                    <h2>Phishing</h2>
-                </article>
+                    <article class="slide-conteudo" data-categoria="fundamentos" data-topico="ciberseguranca" data-topico-titulo="O que é cibersegurança?" data-slide="2" hidden>
+                        <span class="slide-categoria">FUNDAMENTOS</span>
+                        <h2>O que a cibersegurança protege?</h2>
+                        <p class="slide-introducao">A proteção digital envolve diferentes tipos de ativos. Um ativo é tudo aquilo que tem valor e precisa ser protegido, tanto para uma pessoa quanto para uma empresa.</p>
+                        <h3>Principais ativos digitais</h3>
+                        <p>Cada ativo tem riscos próprios, e perder qualquer um deles pode causar prejuízo financeiro, constrangimento ou interrupção de atividades.</p>
+                        <ul>
+                            <li><strong>Informações pessoais:</strong> nome, documentos, endereço, fotos e dados de contato.</li>
+                            <li><strong>Contas e credenciais:</strong> logins, senhas, códigos e métodos de autenticação.</li>
+                            <li><strong>Dispositivos:</strong> celulares, computadores, tablets e servidores.</li>
+                            <li><strong>Sistemas e redes:</strong> aplicativos, sites, serviços online e conexões.</li>
+                        </ul>
+                        <h3>Por que isso importa?</h3>
+                        <p>Quando esses recursos não estão protegidos, alguém pode roubar informações, se passar por outra pessoa, aplicar golpes, alterar arquivos ou interromper serviços. O impacto vai além do lado técnico: pode afetar dinheiro, reputação e até a segurança de quem teve seus dados expostos.</p>
+                        <div class="destaque-conteudo">
+                            <strong>Exemplo cotidiano</strong>
+                            <p>Se uma pessoa invade sua conta de email, ela pode tentar redefinir as senhas de outros serviços vinculados a esse endereço.</p>
+                        </div>
+                    </article>
 
-                <article class="conteudo" id="conteudo-malware" hidden>
-                    <h2>Malware</h2>
-                </article>
+                    <article class="slide-conteudo" data-categoria="fundamentos" data-topico="ciberseguranca" data-topico-titulo="O que é cibersegurança?" data-slide="3" hidden>
+                        <span class="slide-categoria">FUNDAMENTOS</span>
+                        <h2>Os três princípios da segurança da informação</h2>
+                        <p class="slide-introducao">Um modelo muito usado para explicar a segurança da informação é a tríade CIA, que reúne três objetivos fundamentais. Quase toda medida de proteção busca preservar pelo menos um deles.</p>
+                        <h3>Os três pilares</h3>
+                        <p>A sigla vem do inglês, mas os conceitos são simples de entender quando comparados a situações do dia a dia.</p>
+                        <ul>
+                            <li><strong>Confidencialidade:</strong> somente pessoas autorizadas devem acessar a informação.</li>
+                            <li><strong>Integridade:</strong> a informação deve permanecer correta e não ser alterada indevidamente.</li>
+                            <li><strong>Disponibilidade:</strong> sistemas e informações devem estar acessíveis quando forem necessários.</li>
+                        </ul>
+                        <h3>Um exemplo para memorizar</h3>
+                        <p>Em uma conta bancária, a confidencialidade impede que estranhos vejam seus dados; a integridade ajuda a garantir que saldo e transações não sejam modificados indevidamente; e a disponibilidade permite que você acesse o serviço quando precisar. Um ataque pode atingir um, dois ou os três princípios ao mesmo tempo.</p>
+                        <div class="destaque-conteudo">
+                            <strong>Ideia principal</strong>
+                            <p>Uma boa estratégia de segurança busca preservar os três princípios, e não apenas impedir invasões.</p>
+                        </div>
+                    </article>
 
-                <article class="conteudo" id="conteudo-senhas" hidden>
-                    <h2>Senhas seguras</h2>
-                </article>
+                    <article class="slide-conteudo" data-categoria="fundamentos" data-topico="senhas" data-topico-titulo="Senhas e autenticação" data-slide="1" hidden>
+                        <span class="slide-categoria">FUNDAMENTOS</span>
+                        <h2>Senhas e autenticação</h2>
+                        <p class="slide-introducao">Senhas são uma das formas mais comuns de controlar o acesso a contas e sistemas. Elas funcionam como uma prova de que a pessoa conhece uma informação associada àquela conta.</p>
+                        <h3>Por que as senhas são importantes?</h3>
+                        <p>Uma senha comprometida pode permitir que outra pessoa acesse emails, redes sociais, arquivos, serviços financeiros e outras informações privadas. Por isso, a senha não deve ser tratada como um simples detalhe do cadastro: ela é uma parte importante da proteção da identidade digital.</p>
+                        <ul>
+                            <li><strong>Algo que você sabe:</strong> como uma senha ou um PIN.</li>
+                            <li><strong>Algo que você tem:</strong> como o celular, um token ou uma chave de segurança.</li>
+                            <li><strong>Algo que você é:</strong> como a impressão digital ou o reconhecimento facial.</li>
+                        </ul>
+                        <h3>Os fatores de autenticação</h3>
+                        <p>Autenticar é comprovar quem você é. Os métodos se dividem nos três grupos acima, chamados de fatores. Quanto mais fatores diferentes um serviço exige, mais difícil fica para um invasor se passar por você.</p>
+                        <div class="destaque-conteudo">
+                            <strong>Atenção</strong>
+                            <p>Se você utiliza a mesma senha em vários serviços, a exposição em um deles pode colocar os demais em risco.</p>
+                        </div>
+                    </article>
 
-                <article class="conteudo" id="conteudo-redes" hidden>
-                    <h2>Segurança de redes</h2>
-                </article>
+                    <article class="slide-conteudo" data-categoria="fundamentos" data-topico="senhas" data-topico-titulo="Senhas e autenticação" data-slide="2" hidden>
+                        <span class="slide-categoria">FUNDAMENTOS</span>
+                        <h2>Como criar senhas mais seguras</h2>
+                        <p class="slide-introducao">Uma senha forte deve ser difícil de adivinhar e resistente a tentativas automatizadas. Algumas boas práticas fazem muita diferença.</p>
+                        <h3>Características de uma boa senha</h3>
+                        <p>Programas de ataque testam milhões de combinações por segundo, e por isso o tamanho e a imprevisibilidade da senha importam mais do que trocar letras por símbolos de forma previsível.</p>
+                        <ul>
+                            <li><strong>Comprimento:</strong> prefira senhas longas, com várias palavras ou uma combinação difícil de prever.</li>
+                            <li><strong>Imprevisibilidade:</strong> evite nomes, datas de nascimento, sequências e informações públicas sobre você.</li>
+                            <li><strong>Unicidade:</strong> crie uma senha diferente para cada serviço importante.</li>
+                            <li><strong>Gerenciador de senhas:</strong> use um programa confiável para criar e guardar credenciais únicas.</li>
+                        </ul>
+                        <h3>O que evitar</h3>
+                        <p>Não use combinações óbvias como sequências numéricas, não compartilhe suas senhas e evite anotá-las em locais desprotegidos, como papéis soltos ou mensagens no celular. Se uma senha vazar, troque-a imediatamente.</p>
+                        <div class="destaque-conteudo">
+                            <strong>Dica prática</strong>
+                            <p>Uma frase-senha, formada por várias palavras sem relação entre si, costuma ser longa, fácil de lembrar e difícil de adivinhar.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="fundamentos" data-topico="senhas" data-topico-titulo="Senhas e autenticação" data-slide="3" hidden>
+                        <span class="slide-categoria">FUNDAMENTOS</span>
+                        <h2>Autenticação em duas etapas</h2>
+                        <p class="slide-introducao">A autenticação em duas etapas, também chamada de 2FA, adiciona uma verificação além da senha. Quando envolve dois ou mais fatores, também aparece como MFA.</p>
+                        <h3>Como funciona</h3>
+                        <p>Depois de digitar a senha, o serviço pede uma segunda prova de identidade. Ela pode vir de diferentes formas, com níveis de segurança diferentes.</p>
+                        <ul>
+                            <li><strong>Aplicativo autenticador:</strong> gera códigos temporários que mudam a cada poucos segundos.</li>
+                            <li><strong>Chave de segurança:</strong> dispositivo físico que confirma o acesso e resiste muito bem a golpes.</li>
+                            <li><strong>Código por SMS:</strong> melhor que nada, mas mais fraco, porque o chip pode ser clonado ou desviado.</li>
+                            <li><strong>Biometria:</strong> usa a digital ou o rosto, normalmente como etapa adicional no aparelho.</li>
+                        </ul>
+                        <h3>Por que ativá-la?</h3>
+                        <p>Mesmo que alguém descubra sua senha, a segunda verificação cria uma barreira adicional para impedir o acesso indevido. Guarde também os códigos de recuperação em um local seguro, para não perder o acesso à conta caso troque de celular.</p>
+                        <div class="destaque-conteudo">
+                            <strong>Recomendação</strong>
+                            <p>Ative a autenticação em duas etapas principalmente no email, nas contas financeiras e nos serviços que guardam informações importantes.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="phishing" data-topico-titulo="Phishing" data-slide="1" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>O que é phishing?</h2>
+                        <p class="slide-introducao">Phishing é uma tentativa de enganar alguém para que revele informações, abra um arquivo malicioso ou acesse uma página controlada por criminosos. O golpe costuma chegar por email, mensagens, redes sociais ou até ligações.</p>
+                        <h3>Como o golpe funciona</h3>
+                        <p>O atacante se passa por uma empresa, serviço ou pessoa conhecida para parecer confiável. A mensagem pode imitar avisos de bancos, lojas, serviços de entrega ou plataformas digitais, e geralmente leva a uma página falsa que copia a original.</p>
+                        <ul>
+                            <li><strong>Phishing por email:</strong> o formato mais clássico, enviado em grande quantidade.</li>
+                            <li><strong>Smishing:</strong> a mesma fraude enviada por SMS ou aplicativos de mensagem.</li>
+                            <li><strong>Vishing:</strong> golpe feito por ligação telefônica.</li>
+                            <li><strong>Spear phishing:</strong> ataque personalizado, direcionado a uma pessoa ou empresa específica.</li>
+                        </ul>
+                        <h3>O que o criminoso quer?</h3>
+                        <p>O objetivo pode ser obter senhas, dados pessoais e informações financeiras, ou induzir a vítima a instalar um programa malicioso. Quanto mais convincente a mensagem, maior a chance de a pessoa agir sem desconfiar.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Phishing explora a confiança e a pressa das pessoas, e não uma falha do computador.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="phishing" data-topico-titulo="Phishing" data-slide="2" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Como reconhecer uma tentativa</h2>
+                        <p class="slide-introducao">Desconfie de mensagens inesperadas que criam urgência, ameaçam bloquear uma conta ou prometem vantagens fora do comum. Esses recursos são usados para fazer a pessoa agir sem verificar.</p>
+                        <h3>Sinais de alerta</h3>
+                        <p>Nenhum sinal sozinho prova a fraude, mas a combinação de vários deles deve acender o alerta.</p>
+                        <ul>
+                            <li><strong>Remetente estranho:</strong> o endereço de email não corresponde ao da empresa citada.</li>
+                            <li><strong>Links disfarçados:</strong> o texto parece oficial, mas o endereço real é diferente; passe o mouse para conferir.</li>
+                            <li><strong>Urgência ou ameaça:</strong> prazos curtos, bloqueios e multas para impedir que você pense.</li>
+                            <li><strong>Pedidos incomuns:</strong> solicitação de senha, código ou pagamento por canais fora do padrão.</li>
+                        </ul>
+                        <h3>Nem sempre há erros de escrita</h3>
+                        <p>Erros de português podem ser um sinal, mas mensagens bem elaboradas também podem ser fraudulentas, principalmente quando criadas com ajuda de ferramentas automáticas. Observe o domínio dos links, pois pequenas alterações no nome de um site podem indicar uma página falsa.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Não confie apenas no logotipo ou na aparência da mensagem. O contexto e a origem precisam ser verificados.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="phishing" data-topico-titulo="Phishing" data-slide="3" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Como se proteger do phishing</h2>
+                        <p class="slide-introducao">A melhor defesa combina atenção e bons hábitos. Evite abrir links ou anexos inesperados e confirme a origem antes de qualquer ação.</p>
+                        <h3>Hábitos que protegem</h3>
+                        <p>Quando receber um aviso sobre uma conta, não use o link da mensagem: acesse o serviço digitando o endereço oficial no navegador ou usando o aplicativo instalado.</p>
+                        <ul>
+                            <li><strong>Verifique por outro canal:</strong> ligue para a empresa usando o telefone oficial.</li>
+                            <li><strong>Não informe códigos:</strong> senhas e códigos de autenticação nunca devem ser passados por mensagem.</li>
+                            <li><strong>Ative a segunda etapa:</strong> mesmo com a senha roubada, a conta continua protegida.</li>
+                            <li><strong>Mantenha o navegador atualizado:</strong> ele ajuda a bloquear páginas conhecidas como fraudulentas.</li>
+                        </ul>
+                        <h3>E se eu cair no golpe?</h3>
+                        <p>Aja rápido: altere a senha pelo canal oficial, revise os acessos e dispositivos conectados à conta, avise o banco se houver dados financeiros envolvidos e denuncie a mensagem na plataforma. Quanto mais cedo for a reação, menores os danos.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Empresas legítimas não pedem sua senha por mensagem. Se tiver dúvida, pare e confirme antes de agir.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="malware" data-topico-titulo="Malware" data-slide="1" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>O que é malware?</h2>
+                        <p class="slide-introducao">Malware é o nome dado a programas ou códigos desenvolvidos para executar ações maliciosas em dispositivos e sistemas. O termo inclui diferentes ameaças, com objetivos e comportamentos variados.</p>
+                        <h3>O que um malware pode fazer</h3>
+                        <p>Alguns tentam roubar informações; outros espionam atividades, exibem anúncios indesejados, danificam arquivos ou permitem que terceiros controlem o dispositivo à distância. Muitas vezes a pessoa nem percebe que está infectada.</p>
+                        <ul>
+                            <li><strong>Roubo de dados:</strong> senhas, dados bancários e arquivos pessoais.</li>
+                            <li><strong>Espionagem:</strong> monitoramento de teclas digitadas, tela e hábitos de uso.</li>
+                            <li><strong>Controle remoto:</strong> o aparelho passa a obedecer a um criminoso.</li>
+                            <li><strong>Danos e lentidão:</strong> arquivos corrompidos e consumo excessivo do equipamento.</li>
+                        </ul>
+                        <h3>Como a infecção acontece</h3>
+                        <p>A infecção pode ocorrer por anexos de email, downloads falsos, programas pirateados, dispositivos removíveis ou exploração de falhas de segurança que não foram corrigidas.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Instalar um programa por conta própria, sem verificar a fonte, é um dos caminhos mais comuns para a infecção.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="malware" data-topico-titulo="Malware" data-slide="2" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Tipos comuns de malware</h2>
+                        <p class="slide-introducao">Existem muitas famílias de malware, e cada uma age de um jeito. Conhecer as principais ajuda a entender o risco de cada uma.</p>
+                        <h3>Principais categorias</h3>
+                        <p>Os nomes descrevem a forma de agir do código, e é comum que uma mesma ameaça combine características de mais de um tipo.</p>
+                        <ul>
+                            <li><strong>Vírus:</strong> se anexam a arquivos ou programas e se espalham quando são executados.</li>
+                            <li><strong>Worms:</strong> propagam-se entre sistemas sem depender de um arquivo hospedeiro.</li>
+                            <li><strong>Trojans:</strong> se apresentam como programas legítimos, mas escondem funções maliciosas.</li>
+                            <li><strong>Spyware:</strong> coleta informações e monitora atividades sem consentimento.</li>
+                            <li><strong>Adware:</strong> exibe anúncios invasivos e pode abrir caminho para outras ameaças.</li>
+                        </ul>
+                        <h3>Classificar ajuda, mas não basta</h3>
+                        <p>Identificar a categoria ajuda a entender o risco, mas a prevenção deve combinar hábitos seguros e proteção técnica. O comportamento do dispositivo, como lentidão, janelas estranhas ou programas desconhecidos, costuma ser o primeiro indício.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Nem todo malware funciona da mesma maneira, e nem toda infecção aparece de imediato.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="malware" data-topico-titulo="Malware" data-slide="3" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Como reduzir o risco de infecção</h2>
+                        <p class="slide-introducao">Baixe programas somente de fontes oficiais ou confiáveis. Evite versões piratas, ativadores desconhecidos e anexos que você não estava esperando.</p>
+                        <h3>Medidas de prevenção</h3>
+                        <p>Nenhuma medida isolada elimina o risco, mas várias camadas juntas reduzem bastante a chance de problemas.</p>
+                        <ul>
+                            <li><strong>Atualizações em dia:</strong> corrigem falhas que o malware explora.</li>
+                            <li><strong>Solução de segurança:</strong> antivírus confiável com proteção em tempo real.</li>
+                            <li><strong>Cuidado com anexos:</strong> desconfie de arquivos inesperados, mesmo de contatos conhecidos.</li>
+                            <li><strong>Menos privilégios:</strong> evite usar uma conta de administrador no dia a dia.</li>
+                        </ul>
+                        <h3>Se o aparelho parecer infectado</h3>
+                        <p>Evite digitar senhas nele, desconecte-o da internet, execute uma verificação completa e procure suporte técnico confiável. Em casos graves, pode ser necessário restaurar o sistema a partir de um backup. Depois, troque as senhas a partir de outro dispositivo.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Comportamento suspeito deve ser investigado logo: quanto mais tempo o malware fica ativo, maior o estrago.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="ransomware" data-topico-titulo="Ransomware" data-slide="1" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>O que é ransomware?</h2>
+                        <p class="slide-introducao">Ransomware é um tipo de malware que bloqueia o acesso a arquivos ou sistemas, frequentemente por meio de criptografia, e exige um pagamento para tentar restaurar o acesso.</p>
+                        <h3>Como o ataque se desenrola</h3>
+                        <p>Primeiro, o código entra no ambiente, geralmente por um email falso, uma falha não corrigida ou credenciais roubadas. Depois, ele criptografa os arquivos e exibe uma mensagem com a cobrança do resgate.</p>
+                        <ul>
+                            <li><strong>Invasão:</strong> o criminoso consegue entrar por phishing, falhas ou senhas fracas.</li>
+                            <li><strong>Criptografia:</strong> documentos, fotos e bancos de dados ficam inacessíveis.</li>
+                            <li><strong>Extorsão:</strong> é exigido o pagamento, muitas vezes com prazo e ameaças.</li>
+                            <li><strong>Dupla extorsão:</strong> os dados também são roubados e ameaçados de divulgação.</li>
+                        </ul>
+                        <h3>Quem pode ser atingido?</h3>
+                        <p>O impacto pode atingir documentos pessoais, fotos, sistemas de empresas e serviços essenciais, como hospitais e prefeituras. Qualquer pessoa ou organização conectada à internet pode ser alvo.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Pagar o resgate não garante a recuperação dos arquivos nem impede novas extorsões. Por isso, prevenção e recuperação são fundamentais.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="ransomware" data-topico-titulo="Ransomware" data-slide="2" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Como um ataque pode afetar uma organização</h2>
+                        <p class="slide-introducao">Um incidente pode interromper atividades, indisponibilizar sistemas, atrasar serviços e gerar custos de recuperação. A dimensão do impacto depende dos sistemas e dados atingidos.</p>
+                        <h3>Consequências possíveis</h3>
+                        <p>Os prejuízos vão muito além do valor do resgate, porque envolvem o tempo parado, a perda de confiança de clientes e as obrigações legais.</p>
+                        <ul>
+                            <li><strong>Paralisação:</strong> sistemas e equipes ficam parados até a recuperação.</li>
+                            <li><strong>Perda de dados:</strong> informações sem cópia de segurança podem ser perdidas para sempre.</li>
+                            <li><strong>Custos:</strong> investigação, recuperação e contratação de especialistas.</li>
+                            <li><strong>Reputação e legislação:</strong> vazamentos podem gerar sanções e perda de clientes.</li>
+                        </ul>
+                        <h3>Como o ataque se espalha</h3>
+                        <p>Quando dispositivos e pastas compartilhadas estão conectados, o incidente pode alcançar mais de um equipamento. Contas comprometidas também podem facilitar o avanço do ataque dentro da rede.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>A resposta deve envolver isolamento dos dispositivos afetados, preservação de evidências e acionamento da equipe responsável por segurança ou suporte.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="ransomware" data-topico-titulo="Ransomware" data-slide="3" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Como se prevenir e se recuperar</h2>
+                        <p class="slide-introducao">A principal defesa contra o ransomware é a preparação: se você consegue restaurar seus dados, o ataque perde grande parte do poder de chantagem.</p>
+                        <h3>Prevenção</h3>
+                        <p>Mantenha cópias de segurança atualizadas e protegidas, de preferência com uma cópia desconectada ou com acesso restrito. Teste periodicamente se os arquivos podem ser restaurados.</p>
+                        <ul>
+                            <li><strong>Backups testados:</strong> cópias recentes, isoladas e verificadas.</li>
+                            <li><strong>Sistemas atualizados:</strong> correções reduzem as portas de entrada.</li>
+                            <li><strong>Privilégios limitados:</strong> cada usuário acessa apenas o necessário.</li>
+                            <li><strong>Autenticação multifator:</strong> dificulta o uso de credenciais roubadas.</li>
+                            <li><strong>Treinamento:</strong> pessoas atentas reconhecem anexos e links suspeitos.</li>
+                        </ul>
+                        <h3>Em caso de suspeita</h3>
+                        <p>Desconecte o equipamento da rede quando for seguro fazê-lo e procure a equipe técnica. Não tente resolver o incidente apagando arquivos ou formatando o dispositivo sem orientação, pois isso pode destruir evidências e possibilidades de recuperação.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Preparar-se antes custa muito menos do que lidar com as consequências depois.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="engenharia-social" data-topico-titulo="Engenharia social" data-slide="1" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>O que é engenharia social?</h2>
+                        <p class="slide-introducao">Engenharia social é o uso de manipulação psicológica para levar alguém a revelar informações, conceder acesso ou realizar uma ação que favoreça o criminoso.</p>
+                        <h3>Explorando o fator humano</h3>
+                        <p>Em vez de explorar apenas uma falha técnica, o atacante explora emoções e comportamentos humanos, como confiança, medo, curiosidade ou desejo de ajudar. Muitas vezes é mais fácil enganar uma pessoa do que invadir um sistema bem protegido.</p>
+                        <ul>
+                            <li><strong>Por mensagens:</strong> email, aplicativos e redes sociais.</li>
+                            <li><strong>Por telefone:</strong> ligações de falsos atendentes, técnicos ou funcionários.</li>
+                            <li><strong>Presencialmente:</strong> pessoas que se passam por visitantes ou prestadores de serviço.</li>
+                            <li><strong>Em redes sociais:</strong> perfis falsos que se aproximam para obter informações.</li>
+                        </ul>
+                        <h3>Como o ataque costuma começar</h3>
+                        <p>Antes de agir, o criminoso costuma pesquisar a vítima: nome, cargo, colegas e hábitos publicados na internet. Com essas informações, ele monta uma história convincente.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Pode ocorrer por mensagens, telefonemas, redes sociais ou conversas presenciais que parecem vir de colegas e instituições.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="engenharia-social" data-topico-titulo="Engenharia social" data-slide="2" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Técnicas de manipulação</h2>
+                        <p class="slide-introducao">Os golpes de engenharia social repetem alguns gatilhos psicológicos. Reconhecer esses gatilhos é uma das melhores formas de se defender.</p>
+                        <h3>Os gatilhos mais usados</h3>
+                        <p>Cada técnica busca reduzir a desconfiança e provocar uma resposta rápida e impulsiva.</p>
+                        <ul>
+                            <li><strong>Urgência:</strong> a vítima é levada a agir imediatamente para evitar um problema.</li>
+                            <li><strong>Autoridade:</strong> o criminoso finge ser chefe, suporte técnico, banco ou órgão oficial.</li>
+                            <li><strong>Familiaridade:</strong> perfis falsos imitam pessoas conhecidas para ganhar confiança.</li>
+                            <li><strong>Recompensa:</strong> ofertas tentadoras e prêmios que parecem bons demais para ser verdade.</li>
+                            <li><strong>Segredo:</strong> pedidos para não contar a ninguém, que isolam a vítima de quem poderia alertá-la.</li>
+                        </ul>
+                        <h3>O padrão por trás dos golpes</h3>
+                        <p>Seja qual for a história, o objetivo é o mesmo: impedir que você pare para verificar. Quando sentir pressão para decidir rápido, trate isso como um sinal de alerta.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Ofertas tentadoras, pedidos de segredo e histórias emocionais são usados para conseguir uma resposta impulsiva.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="ameacas" data-topico="engenharia-social" data-topico-titulo="Engenharia social" data-slide="3" hidden>
+                        <span class="slide-categoria">AMEAÇAS E ATAQUES</span>
+                        <h2>Como evitar cair em manipulações</h2>
+                        <p class="slide-introducao">Confirme pedidos incomuns por outro canal, especialmente quando envolvem dinheiro, senhas, códigos ou liberação de acesso.</p>
+                        <h3>Atitudes que protegem</h3>
+                        <p>Não use apenas o telefone ou o link fornecido na própria solicitação: busque o contato oficial por conta própria.</p>
+                        <ul>
+                            <li><strong>Pause:</strong> respire e dê tempo para pensar antes de responder.</li>
+                            <li><strong>Verifique:</strong> confirme a identidade da pessoa por um canal conhecido.</li>
+                            <li><strong>Não compartilhe códigos:</strong> nem permita acesso remoto ao dispositivo sem ter solicitado.</li>
+                            <li><strong>Limite o que publica:</strong> evite expor dados pessoais e profissionais nas redes.</li>
+                        </ul>
+                        <h3>Procedimentos ajudam</h3>
+                        <p>Em empresas, vale instituir regras de confirmação para pedidos sensíveis, como transferências e alterações de acesso. Se você já compartilhou informações, avise a instituição ou a equipe responsável e altere credenciais comprometidas.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Pausar e verificar é uma defesa eficaz e não custa nada.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="atualizacoes" data-topico-titulo="Atualizações e correções" data-slide="1" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Por que atualizar sistemas?</h2>
+                        <p class="slide-introducao">Sistemas operacionais, navegadores e aplicativos podem conter falhas que, se exploradas, permitem acesso indevido ou comprometimento do dispositivo.</p>
+                        <h3>O que são as atualizações</h3>
+                        <p>Atualizações corrigem vulnerabilidades, resolvem erros e podem melhorar a estabilidade e o desempenho. Quando uma falha se torna pública, criminosos passam a procurar equipamentos que ainda não receberam a correção.</p>
+                        <ul>
+                            <li><strong>Correções de segurança:</strong> fecham brechas conhecidas.</li>
+                            <li><strong>Correção de erros:</strong> resolvem falhas que causam travamentos.</li>
+                            <li><strong>Melhorias:</strong> trazem novos recursos e mais desempenho.</li>
+                        </ul>
+                        <h3>O risco de adiar</h3>
+                        <p>Adiar correções importantes deixa o equipamento exposto por mais tempo. Muitos ataques bem-sucedidos usam falhas que já tinham correção disponível há meses, mas que nunca foi instalada.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>A segurança depende de manter não apenas o sistema operacional, mas também aplicativos, navegadores, extensões e equipamentos de rede atualizados.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="atualizacoes" data-topico-titulo="Atualizações e correções" data-slide="2" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Como atualizar com segurança</h2>
+                        <p class="slide-introducao">Ative atualizações automáticas sempre que possível e instale atualizações por meio das configurações do próprio sistema ou da loja oficial de aplicativos.</p>
+                        <h3>Cuidados ao instalar</h3>
+                        <p>Os próprios criminosos usam o tema das atualizações para enganar as pessoas, e por isso é importante saber de onde vem o aviso.</p>
+                        <ul>
+                            <li><strong>Fonte oficial:</strong> use apenas as configurações do sistema, o site do fabricante ou a loja oficial.</li>
+                            <li><strong>Desconfie de pop-ups:</strong> avisos de navegador pedindo para baixar um atualizador costumam ser golpes.</li>
+                            <li><strong>Verifique a origem:</strong> confira o endereço antes de baixar qualquer arquivo.</li>
+                            <li><strong>Salve seu trabalho:</strong> algumas atualizações exigem reiniciar o aparelho.</li>
+                        </ul>
+                        <h3>Ambientes de trabalho</h3>
+                        <p>Em dispositivos corporativos, siga as orientações da equipe de TI para evitar incompatibilidades e garantir que as atualizações sejam aplicadas de forma controlada, com testes quando necessário.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Atualizar é seguro quando a origem é oficial; o perigo está nos avisos falsos.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="atualizacoes" data-topico-titulo="Atualizações e correções" data-slide="3" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Boas práticas de manutenção</h2>
+                        <p class="slide-introducao">Atualizar não é uma tarefa que se faz uma vez: é uma rotina. Pequenos hábitos mantêm o dispositivo protegido ao longo do tempo.</p>
+                        <h3>Rotina de manutenção</h3>
+                        <p>Reinicie o dispositivo quando a atualização exigir e verifique se a instalação foi concluída. Não interrompa o processo sem necessidade, pois isso pode corromper o sistema.</p>
+                        <ul>
+                            <li><strong>Verificação periódica:</strong> reserve um momento do mês para checar pendências.</li>
+                            <li><strong>Remover o que não usa:</strong> menos programas significam menos componentes para manter.</li>
+                            <li><strong>Fontes confiáveis:</strong> mantenha apenas aplicativos de origem verificada.</li>
+                            <li><strong>Fim do suporte:</strong> sistemas descontinuados deixam de receber correções.</li>
+                        </ul>
+                        <h3>Software sem suporte</h3>
+                        <p>Quando um programa ou sistema deixa de receber atualizações, novas falhas passam a ficar sem correção para sempre. Planeje a substituição por alternativas mantidas e seguras antes que isso aconteça.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Crie uma rotina para verificar atualizações e substitua softwares que não recebem mais suporte.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="backups" data-topico-titulo="Backups e recuperação" data-slide="1" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>O que é backup?</h2>
+                        <p class="slide-introducao">Backup é uma cópia de segurança de arquivos ou sistemas que permite recuperar informações em caso de exclusão acidental, falha de equipamento, roubo ou ataque digital.</p>
+                        <h3>Quando o backup salva o dia</h3>
+                        <p>Perder dados não é um problema só de ataques: discos falham, celulares são perdidos e arquivos são apagados por engano. Sem uma cópia, não há como voltar atrás.</p>
+                        <ul>
+                            <li><strong>Falha de hardware:</strong> discos e celulares podem parar de funcionar sem aviso.</li>
+                            <li><strong>Erro humano:</strong> exclusões e sobreposições acidentais.</li>
+                            <li><strong>Roubo ou perda:</strong> o aparelho some, mas os dados continuam disponíveis.</li>
+                            <li><strong>Ataques:</strong> ransomware e outros códigos maliciosos que destroem informações.</li>
+                        </ul>
+                        <h3>Sincronizar não é fazer backup</h3>
+                        <p>Uma cópia sincronizada nem sempre é um backup completo: alterações e exclusões podem ser replicadas para todos os dispositivos. É importante manter versões anteriores recuperáveis.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Fotos, documentos, projetos e dados importantes devem ter uma estratégia de cópia adequada à frequência com que são modificados.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="backups" data-topico-titulo="Backups e recuperação" data-slide="2" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Como organizar cópias de segurança</h2>
+                        <p class="slide-introducao">Uma estratégia conhecida é manter mais de uma cópia dos dados, em mídias ou locais diferentes, incluindo uma que não fique permanentemente conectada ao dispositivo principal.</p>
+                        <h3>A regra 3-2-1</h3>
+                        <p>É uma orientação simples e bastante usada para montar um bom plano de backup.</p>
+                        <ul>
+                            <li><strong>3 cópias:</strong> os dados originais mais duas cópias de segurança.</li>
+                            <li><strong>2 tipos de mídia:</strong> por exemplo, um HD externo e a nuvem.</li>
+                            <li><strong>1 cópia fora do local:</strong> protege contra incêndio, roubo ou desastre.</li>
+                        </ul>
+                        <h3>Planejamento e proteção</h3>
+                        <p>Defina quais arquivos são essenciais e com que frequência precisam ser copiados. Proteja os backups com senhas fortes, criptografia e controle de acesso, pois eles também guardam informações sensíveis.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Serviços em nuvem podem ajudar, mas avalie histórico de versões, recuperação de arquivos e proteção da conta que dá acesso aos dados.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="backups" data-topico-titulo="Backups e recuperação" data-slide="3" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Testar a recuperação</h2>
+                        <p class="slide-introducao">Um backup só é útil se puder ser restaurado. Muita gente descobre que a cópia estava corrompida ou incompleta justamente na hora em que mais precisa dela.</p>
+                        <h3>Como testar</h3>
+                        <p>Faça testes periódicos, recuperando alguns arquivos para confirmar que as cópias estão íntegras e que o procedimento funciona.</p>
+                        <ul>
+                            <li><strong>Restaure uma amostra:</strong> recupere alguns arquivos e confira se abrem corretamente.</li>
+                            <li><strong>Verifique a data:</strong> confirme que as cópias estão sendo atualizadas.</li>
+                            <li><strong>Documente:</strong> anote onde estão as cópias e quem pode acessá-las.</li>
+                            <li><strong>Defina responsáveis:</strong> em organizações, alguém precisa cuidar do processo.</li>
+                        </ul>
+                        <h3>Depois de um incidente</h3>
+                        <p>Restaure os dados a partir de uma cópia confiável e verifique se o ambiente está seguro antes de reconectar os equipamentos. Caso contrário, o problema pode se repetir.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Backup sem teste de restauração é apenas uma esperança de que tudo vai funcionar.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="navegacao-segura" data-topico-titulo="Navegação segura" data-slide="1" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Cuidados ao acessar sites</h2>
+                        <p class="slide-introducao">Verifique se o endereço corresponde ao site que você pretende visitar. Endereços parecidos podem ser usados para imitar serviços conhecidos.</p>
+                        <h3>O que o cadeado realmente indica</h3>
+                        <p>O cadeado e o HTTPS indicam que a conexão é criptografada, ou seja, que os dados não podem ser lidos no caminho. Mas isso não garante que o site seja legítimo ou confiável: páginas falsas também podem usar HTTPS.</p>
+                        <ul>
+                            <li><strong>Confira o domínio:</strong> leia o endereço com atenção, letra por letra.</li>
+                            <li><strong>Use favoritos:</strong> para serviços sensíveis, acesse sempre pelo mesmo atalho.</li>
+                            <li><strong>Cuidado com encurtadores:</strong> links curtos escondem o destino real.</li>
+                            <li><strong>Desconfie de promoções:</strong> ofertas excessivas são isca comum.</li>
+                        </ul>
+                        <h3>Permissões e downloads</h3>
+                        <p>Evite baixar arquivos de páginas desconhecidas e não conceda permissões desnecessárias, como notificações, câmera, microfone ou localização.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>A aparência profissional de um site não prova que ele seja seguro.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="navegacao-segura" data-topico-titulo="Navegação segura" data-slide="2" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Downloads e links</h2>
+                        <p class="slide-introducao">Prefira acessar sites digitando o endereço ou usando favoritos confiáveis. Links recebidos em mensagens inesperadas devem ser tratados com cautela.</p>
+                        <h3>Antes de baixar</h3>
+                        <p>Programas obtidos de fontes duvidosas são uma das principais portas de entrada de malware. Vale gastar alguns segundos conferindo o que você está prestes a instalar.</p>
+                        <ul>
+                            <li><strong>Origem:</strong> baixe do site oficial do desenvolvedor ou de lojas verificadas.</li>
+                            <li><strong>Nome e tipo:</strong> estranhe um documento com extensão de programa.</li>
+                            <li><strong>Avaliações:</strong> pesquise a reputação do software antes de instalar.</li>
+                            <li><strong>Instaladores extras:</strong> recuse programas adicionais oferecidos durante a instalação.</li>
+                        </ul>
+                        <h3>Formulários e dados pessoais</h3>
+                        <p>Evite inserir dados pessoais em formulários cuja finalidade ou responsável não estejam claros. Informe somente o necessário e, em caso de dúvida, interrompa o acesso e confirme por um canal oficial.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Não execute programas desconhecidos apenas porque uma página afirma que são necessários.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="navegacao-segura" data-topico-titulo="Navegação segura" data-slide="3" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Privacidade durante a navegação</h2>
+                        <p class="slide-introducao">Cada site visitado pode coletar informações sobre você. Alguns cuidados reduzem essa exposição e protegem seus dados em dispositivos compartilhados.</p>
+                        <h3>Controle suas informações</h3>
+                        <p>Revise as permissões concedidas aos sites e remova aquelas que não são necessárias. Feche sessões em computadores compartilhados e use a janela anônima quando não quiser deixar rastros locais.</p>
+                        <ul>
+                            <li><strong>Cookies e rastreadores:</strong> revise o que cada site pode armazenar.</li>
+                            <li><strong>Senhas salvas:</strong> não guarde senhas em dispositivos usados por outras pessoas.</li>
+                            <li><strong>Sair da conta:</strong> encerre a sessão ao terminar em um computador público.</li>
+                            <li><strong>Extensões:</strong> instale apenas as necessárias e de desenvolvedores confiáveis.</li>
+                        </ul>
+                        <h3>Redes públicas</h3>
+                        <p>Evite realizar operações sensíveis, como acesso ao banco, em redes públicas sem proteção adequada. Prefira a rede do celular ou uma conexão que você conheça e controle.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Mantenha o navegador e as extensões atualizados: eles são o principal ponto de contato com a internet.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="dispositivos" data-topico-titulo="Proteção de dispositivos" data-slide="1" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Proteja o acesso ao aparelho</h2>
+                        <p class="slide-introducao">Celulares e computadores guardam mensagens, fotos, documentos e acessos a contas. Quem consegue usar o aparelho desbloqueado tem acesso a quase tudo isso.</p>
+                        <h3>Bloqueio e contas</h3>
+                        <p>Use senha, PIN ou biometria para bloquear o celular e o computador, e configure o bloqueio automático após um período de inatividade.</p>
+                        <ul>
+                            <li><strong>Bloqueio de tela:</strong> use uma senha ou PIN forte, e não padrões simples.</li>
+                            <li><strong>Contas individuais:</strong> cada pessoa deve ter a sua em computadores compartilhados.</li>
+                            <li><strong>Conta comum no dia a dia:</strong> evite usar uma conta com privilégios de administrador.</li>
+                            <li><strong>Localização e bloqueio remoto:</strong> ative esses recursos em dispositivos móveis.</li>
+                        </ul>
+                        <h3>Por que isso importa</h3>
+                        <p>Muitos incidentes começam com uma oportunidade simples: um aparelho deixado desbloqueado, uma senha óbvia ou uma conta compartilhada entre várias pessoas.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Ative recursos de localização e bloqueio remoto quando disponíveis, especialmente em dispositivos móveis.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="dispositivos" data-topico-titulo="Proteção de dispositivos" data-slide="2" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>Proteção no uso diário</h2>
+                        <p class="slide-introducao">A segurança de um dispositivo também depende de pequenos hábitos repetidos todos os dias.</p>
+                        <h3>Hábitos de uso</h3>
+                        <p>Não deixe dispositivos desbloqueados sem supervisão e evite conectar mídias removíveis de origem desconhecida, como pen drives encontrados ou ganhos de brinde.</p>
+                        <ul>
+                            <li><strong>Aplicativos oficiais:</strong> instale somente de lojas oficiais ou fontes verificadas.</li>
+                            <li><strong>Permissões:</strong> revise o que cada aplicativo pode acessar, como contatos e câmera.</li>
+                            <li><strong>Criptografia de disco:</strong> protege os dados caso o aparelho seja roubado.</li>
+                            <li><strong>Antivírus e firewall:</strong> mantenha os recursos de proteção ativados.</li>
+                        </ul>
+                        <h3>Reduza o que está exposto</h3>
+                        <p>Desinstale aplicativos que não usa mais e desative recursos desnecessários, como Bluetooth e compartilhamento quando não estiverem em uso. Cada recurso ativo é um possível ponto de ataque.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Use criptografia de disco quando disponível e mantenha cópias de segurança dos arquivos importantes.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="protecao" data-topico="dispositivos" data-topico-titulo="Proteção de dispositivos" data-slide="3" hidden>
+                        <span class="slide-categoria">PROTEÇÃO E PREVENÇÃO</span>
+                        <h2>O que fazer em caso de perda ou roubo</h2>
+                        <p class="slide-introducao">Perder um aparelho é estressante, mas agir com rapidez pode evitar que dados e contas sejam usados indevidamente.</p>
+                        <h3>Primeiros passos</h3>
+                        <p>Utilize os recursos oficiais para localizar, bloquear ou apagar remotamente o dispositivo, quando disponíveis. Avise a operadora ou a equipe responsável se for um aparelho corporativo.</p>
+                        <ul>
+                            <li><strong>Bloqueie o aparelho:</strong> use o recurso remoto do fabricante.</li>
+                            <li><strong>Altere senhas:</strong> faça isso a partir de outro dispositivo confiável.</li>
+                            <li><strong>Encerre sessões:</strong> desconecte contas e aplicativos que estavam abertos.</li>
+                            <li><strong>Avise a operadora:</strong> peça o bloqueio do chip e do aparelho.</li>
+                        </ul>
+                        <h3>Priorize o essencial</h3>
+                        <p>Comece pelas contas mais importantes: email, serviços financeiros e aqueles usados para redefinir outras senhas. Depois, registre o ocorrido e siga os procedimentos de segurança aplicáveis.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Não tente recuperar o aparelho por conta própria em situações de risco. Acione as autoridades.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="fundamentos-redes" data-topico-titulo="Como funcionam as redes" data-slide="1" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>O que é uma rede de computadores?</h2>
+                        <p class="slide-introducao">Uma rede conecta dispositivos para que possam trocar informações e compartilhar recursos, como acesso à internet, arquivos, impressoras e serviços.</p>
+                        <h3>Os componentes básicos</h3>
+                        <p>Os dispositivos podem se conectar por cabos ou por tecnologias sem fio. Alguns equipamentos têm funções específicas dentro da rede.</p>
+                        <ul>
+                            <li><strong>Dispositivos finais:</strong> computadores, celulares e outros equipamentos usados pelas pessoas.</li>
+                            <li><strong>Switch:</strong> conecta os dispositivos de uma mesma rede local.</li>
+                            <li><strong>Roteador:</strong> liga redes diferentes e encaminha o tráfego entre elas.</li>
+                            <li><strong>Ponto de acesso:</strong> oferece conexão sem fio, o famoso Wi-Fi.</li>
+                        </ul>
+                        <h3>Tipos de rede</h3>
+                        <p>Redes existem em casas, empresas, escolas e na internet. Uma rede local, ou LAN, cobre um espaço restrito, como uma casa. A internet é uma enorme rede que conecta milhões de redes menores.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Redes podem variar bastante em tamanho e complexidade, mas os princípios básicos são os mesmos.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="fundamentos-redes" data-topico-titulo="Como funcionam as redes" data-slide="2" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Como os dados trafegam</h2>
+                        <p class="slide-introducao">Quando um dispositivo envia informações, os dados são organizados em unidades chamadas pacotes. Cada pacote contém as informações necessárias para chegar ao destino.</p>
+                        <h3>Pacotes e protocolos</h3>
+                        <p>Uma mensagem grande é dividida em vários pacotes, que podem seguir caminhos diferentes e são reunidos no destino. Para isso funcionar, os dispositivos seguem regras comuns chamadas protocolos.</p>
+                        <ul>
+                            <li><strong>IP:</strong> cuida do endereçamento e do encaminhamento dos pacotes.</li>
+                            <li><strong>TCP:</strong> garante a entrega e a ordem correta dos dados.</li>
+                            <li><strong>HTTP e HTTPS:</strong> usados na comunicação entre navegadores e sites.</li>
+                            <li><strong>DNS:</strong> traduz nomes de sites em endereços.</li>
+                        </ul>
+                        <h3>Um caminho com várias paradas</h3>
+                        <p>A comunicação pode atravessar várias redes e equipamentos antes de alcançar o serviço desejado, passando por roteadores, provedores e servidores. Por isso, a segurança precisa considerar todo o caminho.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Criptografia, como a usada no HTTPS, protege os dados mesmo quando passam por redes que você não controla.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="fundamentos-redes" data-topico-titulo="Como funcionam as redes" data-slide="3" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Por que proteger uma rede?</h2>
+                        <p class="slide-introducao">Uma rede mal configurada pode permitir que pessoas não autorizadas acessem dispositivos, interceptem informações ou abusem da conexão.</p>
+                        <h3>Riscos mais comuns</h3>
+                        <p>Ataques a redes podem ser silenciosos, e muitas vezes o dono só percebe quando a conexão fica lenta ou quando algum dado é usado indevidamente.</p>
+                        <ul>
+                            <li><strong>Acesso não autorizado:</strong> pessoas conectadas sem permissão.</li>
+                            <li><strong>Interceptação:</strong> tráfego não criptografado pode ser lido.</li>
+                            <li><strong>Uso indevido:</strong> a conexão é usada para atividades ilegais em seu nome.</li>
+                            <li><strong>Ataques internos:</strong> um dispositivo infectado pode afetar os demais.</li>
+                        </ul>
+                        <h3>Camadas de defesa</h3>
+                        <p>Senhas fortes, atualizações, segmentação e controle de acesso ajudam a reduzir riscos. Em ambientes corporativos, o monitoramento também é importante para detectar comportamentos fora do normal.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Conhecer os componentes e o caminho dos dados ajuda a compreender onde os controles de segurança podem ser aplicados.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="ip-dns" data-topico-titulo="IP e DNS" data-slide="1" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>O que é um endereço IP?</h2>
+                        <p class="slide-introducao">O endereço IP identifica uma interface em uma rede e permite que os dados sejam encaminhados ao destino correto. Funciona como o endereço de uma casa para a entrega de correspondências.</p>
+                        <h3>Versões e tipos</h3>
+                        <p>Existem duas versões do protocolo. O IPv4 é o mais antigo e tem uma quantidade limitada de endereços; o IPv6 foi criado para substituí-lo, com uma quantidade muito maior.</p>
+                        <ul>
+                            <li><strong>IPv4:</strong> formato com quatro números, como 192.168.0.1.</li>
+                            <li><strong>IPv6:</strong> formato mais longo, criado para atender a quantidade de dispositivos.</li>
+                            <li><strong>IP público:</strong> visível na internet e atribuído pelo provedor.</li>
+                            <li><strong>IP privado:</strong> usado dentro da rede local e traduzido pelo roteador para acessar a internet.</li>
+                        </ul>
+                        <h3>O que o IP revela</h3>
+                        <p>O endereço IP é um dado técnico da conexão e pode mudar conforme a rede e o provedor. Ele indica de forma aproximada de onde vem uma conexão, mas não identifica sozinho uma pessoa.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>O IP não deve ser confundido com a identidade de uma pessoa.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="ip-dns" data-topico-titulo="IP e DNS" data-slide="2" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Para que serve o DNS?</h2>
+                        <p class="slide-introducao">DNS é o sistema que traduz nomes de domínio, como os endereços de sites, em informações que permitem localizar os serviços na rede, incluindo endereços IP.</p>
+                        <h3>Como funciona uma consulta</h3>
+                        <p>Pessoas lembram de nomes, mas computadores precisam de números. O DNS faz essa ponte, como uma grande lista telefônica da internet.</p>
+                        <ul>
+                            <li><strong>1. Digitação:</strong> você digita um domínio no navegador.</li>
+                            <li><strong>2. Consulta:</strong> o dispositivo pergunta a um resolvedor DNS qual é o endereço.</li>
+                            <li><strong>3. Resposta:</strong> o resolvedor devolve o endereço IP do servidor.</li>
+                            <li><strong>4. Conexão:</strong> o navegador se conecta e carrega a página.</li>
+                        </ul>
+                        <h3>Quando o DNS é um problema</h3>
+                        <p>Se o DNS estiver indisponível, os sites parecem fora do ar mesmo com a internet funcionando. Se estiver configurado de forma maliciosa, o acesso pode ser direcionado a páginas falsas sem que o endereço digitado pareça errado.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Se o DNS estiver indisponível ou configurado de forma maliciosa, o acesso a serviços pode falhar ou ser desviado.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="ip-dns" data-topico-titulo="IP e DNS" data-slide="3" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Cuidados com IP e DNS</h2>
+                        <p class="slide-introducao">Entender IP e DNS ajuda a diagnosticar problemas de conexão e a reconhecer comportamentos suspeitos, e algumas medidas simples melhoram a proteção.</p>
+                        <h3>Boas práticas</h3>
+                        <p>Mantenha os equipamentos de rede atualizados e proteja o acesso administrativo ao roteador. Evite alterar configurações de DNS sem entender a origem e a finalidade da mudança.</p>
+                        <ul>
+                            <li><strong>Roteador protegido:</strong> senha administrativa forte e firmware atualizado.</li>
+                            <li><strong>DNS confiável:</strong> use o do provedor ou de serviços reconhecidos.</li>
+                            <li><strong>Atenção a mudanças:</strong> se o DNS foi alterado sem você saber, investigue.</li>
+                            <li><strong>Sites com HTTPS:</strong> ajudam a reduzir o risco de páginas falsas.</li>
+                        </ul>
+                        <h3>Em ambientes corporativos</h3>
+                        <p>Utilize os servidores e configurações definidos pela equipe responsável. Mudanças não autorizadas podem afetar a segurança e a disponibilidade dos serviços da organização.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Não é necessário divulgar publicamente dados da sua rede, como IPs internos e configurações.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="roteadores-firewalls" data-topico-titulo="Roteadores e firewalls" data-slide="1" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>O papel do roteador</h2>
+                        <p class="slide-introducao">O roteador conecta redes diferentes e encaminha pacotes entre elas. Em casa, geralmente permite que vários dispositivos compartilhem a conexão com a internet.</p>
+                        <h3>Mais do que um aparelho de internet</h3>
+                        <p>Muitos roteadores domésticos reúnem várias funções em um único equipamento, e cada uma delas precisa ser configurada com cuidado.</p>
+                        <ul>
+                            <li><strong>Roteamento:</strong> decide por onde cada pacote deve seguir.</li>
+                            <li><strong>Wi-Fi:</strong> oferece a conexão sem fio aos dispositivos.</li>
+                            <li><strong>NAT:</strong> permite que vários aparelhos compartilhem um único IP público.</li>
+                            <li><strong>Firewall básico:</strong> bloqueia conexões não solicitadas vindas de fora.</li>
+                        </ul>
+                        <h3>A porta de entrada da rede</h3>
+                        <p>Como o roteador é o ponto de ligação entre a rede local e a internet, uma configuração fraca pode comprometer todos os dispositivos conectados a ele.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>A configuração e a atualização do roteador são importantes para a segurança de toda a rede.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="roteadores-firewalls" data-topico-titulo="Roteadores e firewalls" data-slide="2" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>O que é um firewall?</h2>
+                        <p class="slide-introducao">Firewall é um mecanismo que controla o tráfego de rede conforme regras definidas. Ele pode permitir ou bloquear comunicações com base em critérios como origem, destino, porta e protocolo.</p>
+                        <h3>Onde ele pode existir</h3>
+                        <p>Firewalls podem existir em diferentes lugares, e cada um protege um nível diferente.</p>
+                        <ul>
+                            <li><strong>No computador:</strong> controla as conexões de cada aplicativo.</li>
+                            <li><strong>No roteador:</strong> protege toda a rede local contra tráfego externo.</li>
+                            <li><strong>Em servidores:</strong> limita quais serviços ficam acessíveis.</li>
+                            <li><strong>Equipamentos dedicados:</strong> usados em empresas, com recursos avançados de inspeção.</li>
+                        </ul>
+                        <h3>O que ele não faz</h3>
+                        <p>O firewall ajuda a reduzir conexões não autorizadas, mas não impede que o usuário baixe um arquivo malicioso ou caia em um golpe de phishing. Ele é uma camada dentro de uma estratégia mais ampla.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Um firewall não substitui atualizações, autenticação forte ou hábitos seguros.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="roteadores-firewalls" data-topico-titulo="Roteadores e firewalls" data-slide="3" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Configurações importantes</h2>
+                        <p class="slide-introducao">Poucas configurações no roteador já aumentam muito o nível de proteção da rede doméstica ou de uma pequena empresa.</p>
+                        <h3>Checklist do roteador</h3>
+                        <p>Troque a senha administrativa padrão e utilize uma senha exclusiva e forte. Muitos equipamentos saem de fábrica com credenciais conhecidas publicamente.</p>
+                        <ul>
+                            <li><strong>Senha de administração:</strong> diferente da senha do Wi-Fi.</li>
+                            <li><strong>Administração remota:</strong> desative se não for necessária.</li>
+                            <li><strong>Firmware:</strong> mantenha atualizado para receber correções.</li>
+                            <li><strong>Dispositivos conectados:</strong> revise a lista e remova o que não reconhecer.</li>
+                            <li><strong>Encaminhamento de portas:</strong> não habilite serviços sem entender a finalidade.</li>
+                        </ul>
+                        <h3>Princípio do menor privilégio</h3>
+                        <p>Em empresas, as regras de firewall devem seguir a necessidade do negócio, permitindo somente o tráfego necessário. Tudo o que não está explicitamente autorizado deve ser bloqueado.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Quanto menos serviços expostos, menor a superfície de ataque.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="wifi-seguro" data-topico-titulo="Segurança em redes Wi-Fi" data-slide="1" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Como funciona o Wi-Fi</h2>
+                        <p class="slide-introducao">Wi-Fi permite que dispositivos se conectem a uma rede local por ondas de rádio, sem a necessidade de cabos entre o aparelho e o ponto de acesso.</p>
+                        <h3>Alcance e exposição</h3>
+                        <p>O sinal pode alcançar áreas além do ambiente físico desejado, como a rua ou o apartamento vizinho. Por isso, a configuração de segurança e o controle de quem conhece a senha são importantes.</p>
+                        <ul>
+                            <li><strong>Nome da rede (SSID):</strong> identifica a rede para quem procura conexões.</li>
+                            <li><strong>Senha da rede:</strong> define quem pode se conectar.</li>
+                            <li><strong>Criptografia:</strong> embaralha os dados para que não possam ser lidos por terceiros.</li>
+                            <li><strong>Frequências:</strong> 2,4 GHz e 5 GHz, com alcance e velocidade diferentes.</li>
+                        </ul>
+                        <h3>O risco da falta de proteção</h3>
+                        <p>Redes abertas ou mal configuradas podem expor a comunicação e facilitar conexões não autorizadas. Alguém conectado à sua rede pode tentar acessar outros dispositivos ou consumir sua conexão.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>A segurança do Wi-Fi depende de uma boa criptografia e de uma senha forte.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="wifi-seguro" data-topico-titulo="Segurança em redes Wi-Fi" data-slide="2" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Proteja sua rede sem fio</h2>
+                        <p class="slide-introducao">Medidas simples tornam o Wi-Fi muito mais difícil de ser invadido e protegem os dispositivos conectados a ele.</p>
+                        <h3>Configurações recomendadas</h3>
+                        <p>Utilize um padrão de segurança atual, como WPA2 ou WPA3 quando disponível, e configure uma senha longa e exclusiva para a rede. Evite padrões antigos, como o WEP, que podem ser quebrados com facilidade.</p>
+                        <ul>
+                            <li><strong>WPA3 ou WPA2:</strong> padrões atuais de criptografia.</li>
+                            <li><strong>Senha longa:</strong> evite o nome da família, telefone ou data.</li>
+                            <li><strong>Senhas diferentes:</strong> a do Wi-Fi e a do painel do roteador não devem ser iguais.</li>
+                            <li><strong>Rede de visitantes:</strong> separa quem não precisa acessar seus equipamentos.</li>
+                        </ul>
+                        <h3>Outros cuidados</h3>
+                        <p>Altere as credenciais administrativas padrão do roteador, mantenha o firmware atualizado e desative recursos que você não usa, como o WPS, que pode ser um ponto fraco em alguns equipamentos.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Crie uma rede separada para visitantes e dispositivos de casa inteligente, se o roteador oferecer essa opção.</p>
+                        </div>
+                    </article>
+
+                    <article class="slide-conteudo" data-categoria="redes" data-topico="wifi-seguro" data-topico-titulo="Segurança em redes Wi-Fi" data-slide="3" hidden>
+                        <span class="slide-categoria">REDES E INFRAESTRUTURA</span>
+                        <h2>Cuidados em redes públicas</h2>
+                        <p class="slide-introducao">Redes Wi-Fi públicas, em cafés, aeroportos e shoppings, podem ser compartilhadas por muitas pessoas e nem sempre são administradas de forma confiável.</p>
+                        <h3>Riscos em redes abertas</h3>
+                        <p>Quem está na mesma rede pode tentar observar o tráfego, e criminosos podem criar redes falsas para atrair conexões.</p>
+                        <ul>
+                            <li><strong>Redes falsas:</strong> nomes parecidos com o do estabelecimento para enganar.</li>
+                            <li><strong>Interceptação:</strong> dados sem criptografia podem ser observados.</li>
+                            <li><strong>Páginas de login falsas:</strong> portais que pedem dados pessoais para liberar o acesso.</li>
+                            <li><strong>Compartilhamento exposto:</strong> arquivos podem ficar visíveis a outros usuários.</li>
+                        </ul>
+                        <h3>Como se proteger</h3>
+                        <p>Confirme o nome da rede com o estabelecimento, prefira sites e aplicativos com conexões criptografadas e mantenha o compartilhamento de arquivos desativado. Desconecte-se da rede quando terminar.</p>
+                        <div class="destaque-conteudo">
+                            <strong>O que você precisa saber</strong>
+                            <p>Evite operações sensíveis, como bancos e compras, quando não tiver certeza da segurança da conexão.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="navegacao-slides" id="navegacaoSlides" aria-label="Navegação dos slides" hidden>
+                    <button class="slide-anterior" id="slideAnterior" type="button" disabled>
+                        <span aria-hidden="true">←</span> Anterior
+                    </button>
+                    <div class="progresso-slides">
+                        <span id="contadorSlides" aria-live="polite">1 de 6</span>
+                        <div class="barra-progresso" aria-hidden="true">
+                            <span id="progressoSlides"></span>
+                        </div>
+                        <small>Use as setas ← e → do teclado</small>
+                    </div>
+                    <button class="slide-proximo" id="slideProximo" type="button">
+                        Próximo <span aria-hidden="true">→</span>
+                    </button>
+                </div>
             </section>
         </div>
 
@@ -488,32 +1370,189 @@
         </script>
         <script>
             (function () {
-                const botoes = document.querySelectorAll(".menu-item");
-                const artigos = document.querySelectorAll(".conteudo");
-                const painel = document.querySelector(".content");
+                const painelConteudo = document.querySelector(".content");
+                const slidesContainer = document.getElementById("slidesAula");
+                const navegacaoSlides = document.getElementById("navegacaoSlides");
+                const slides = Array.from(document.querySelectorAll(".slide-conteudo"));
+                const botoesTopicos = Array.from(document.querySelectorAll(".menu-item[data-topico]"));
+                const botoesCategorias = Array.from(document.querySelectorAll("[data-botao-categoria], #botaoFundamentos"));
+                const listasCategorias = Array.from(document.querySelectorAll("[data-lista-categoria], #topicosFundamentos"));
+                const botaoAnterior = document.getElementById("slideAnterior");
+                const botaoProximo = document.getElementById("slideProximo");
+                const contador = document.getElementById("contadorSlides");
+                const barraProgresso = document.getElementById("progressoSlides");
+                const nomesCategorias = {
+                    fundamentos: "Fundamentos",
+                    ameacas: "Ameaças e ataques cibernéticos",
+                    protecao: "Proteção e prevenção",
+                    redes: "Redes e infraestrutura"
+                };
 
-                botoes.forEach((botao) => {
+                let categoriaAtual = null;
+                let slidesDaCategoria = [];
+                let indiceAtual = 0;
+
+                function limparSelecao() {
+                    slides.forEach(slide => slide.hidden = true);
+                    botoesTopicos.forEach(botao => {
+                        botao.classList.remove("ativo");
+                        botao.removeAttribute("aria-current");
+                    });
+                    botoesCategorias.forEach(botao => {
+                        botao.classList.remove("selecionado");
+                        botao.setAttribute("aria-pressed", "false");
+                    });
+                    listasCategorias.forEach(lista => lista.hidden = true);
+                    slidesContainer.hidden = true;
+                    navegacaoSlides.hidden = true;
+                    const campoContexto = document.getElementById("contextoSlide");
+                    if (campoContexto) campoContexto.value = "";
+                    categoriaAtual = null;
+                    slidesDaCategoria = [];
+                    ["categoriaAtual", "topicoAtual", "tituloAtual", "slideAtual", "totalSlidesTopico", "conteudoAtual"]
+                        .forEach(chave => delete painelConteudo.dataset[chave]);
+                    document.dispatchEvent(new CustomEvent("talos:categorychange", {
+                        detail: { categoria: null, selecionada: false }
+                    }));
+                }
+
+                function atualizarSlide(novoIndice) {
+                    if (!categoriaAtual || novoIndice < 0 || novoIndice >= slidesDaCategoria.length) return;
+                    indiceAtual = novoIndice;
+                    const slideAtual = slidesDaCategoria[indiceAtual];
+                    const topicoAtual = slideAtual.dataset.topico;
+                    const slidesDoTopico = slidesDaCategoria.filter(slide => slide.dataset.topico === topicoAtual);
+                    const indiceNoTopico = slidesDoTopico.indexOf(slideAtual) + 1;
+
+                    slides.forEach(slide => slide.hidden = slide !== slideAtual);
+                    botoesTopicos.forEach(botao => {
+                        const selecionado = botao.dataset.topico === topicoAtual;
+                        botao.classList.toggle("ativo", selecionado);
+                        if (selecionado) botao.setAttribute("aria-current", "page");
+                        else botao.removeAttribute("aria-current");
+                    });
+
+                    botaoAnterior.disabled = indiceAtual === 0;
+                    botaoProximo.disabled = indiceAtual === slidesDaCategoria.length - 1;
+                    botaoProximo.innerHTML = botaoProximo.disabled ? "Conteúdo concluído ✓" : 'Próximo <span aria-hidden="true">→</span>';
+                    contador.textContent = `${indiceNoTopico} de ${slidesDoTopico.length}`;
+                    barraProgresso.style.width = `${((indiceAtual + 1) / slidesDaCategoria.length) * 100}%`;
+                    painelConteudo.scrollTop = 0;
+
+                    painelConteudo.dataset.categoriaAtual = categoriaAtual;
+                    painelConteudo.dataset.topicoAtual = topicoAtual;
+                    painelConteudo.dataset.tituloAtual = slideAtual.dataset.topicoTitulo;
+                    painelConteudo.dataset.slideAtual = String(indiceNoTopico);
+                    painelConteudo.dataset.totalSlidesTopico = String(slidesDoTopico.length);
+                    painelConteudo.dataset.conteudoAtual = slideAtual.innerText.trim();
+
+                    // Contexto enviado junto com a mensagem do chat
+                    const campoContexto = document.getElementById("contextoSlide");
+                    if (campoContexto) {
+                        campoContexto.value = JSON.stringify({
+                            categoria: nomesCategorias[categoriaAtual],
+                            titulo: slideAtual.dataset.topicoTitulo,
+                            slide: indiceNoTopico,
+                            total: slidesDoTopico.length,
+                            conteudo: slideAtual.innerText.trim()
+                        });
+                    }
+
+                    // Guarda a posição para sobreviver ao recarregamento da página
+                    try {
+                        sessionStorage.setItem("talosSlide", JSON.stringify({
+                            categoria: categoriaAtual,
+                            topico: topicoAtual,
+                            slide: indiceNoTopico
+                        }));
+                    } catch (erro) {}
+
+                    document.dispatchEvent(new CustomEvent("talos:slidechange", {
+                        detail: {
+                            categoria: categoriaAtual,
+                            categoriaTitulo: nomesCategorias[categoriaAtual],
+                            topico: topicoAtual,
+                            titulo: slideAtual.dataset.topicoTitulo,
+                            slide: indiceNoTopico,
+                            totalSlides: slidesDoTopico.length,
+                            conteudo: slideAtual.innerText.trim()
+                        }
+                    }));
+                }
+
+                function selecionarCategoria(categoria) {
+                    const botaoClicado = botoesCategorias.find(botao =>
+                        (botao.dataset.botaoCategoria || "fundamentos") === categoria
+                    );
+                    if (!botaoClicado) return;
+                    if (categoriaAtual === categoria) {
+                        limparSelecao();
+                        try { sessionStorage.removeItem("talosSlide"); } catch (erro) {}
+                        return;
+                    }
+
+                    limparSelecao();
+                    categoriaAtual = categoria;
+                    slidesDaCategoria = slides.filter(slide => slide.dataset.categoria === categoria);
+                    if (!slidesDaCategoria.length) {
+                        limparSelecao();
+                        return;
+                    }
+
+                    botaoClicado.classList.add("selecionado");
+                    botaoClicado.setAttribute("aria-pressed", "true");
+                    const lista = categoria === "fundamentos"
+                        ? document.getElementById("topicosFundamentos")
+                        : document.querySelector(`[data-lista-categoria="${categoria}"]`);
+                    if (lista) lista.hidden = false;
+                    slidesContainer.hidden = false;
+                    navegacaoSlides.hidden = false;
+                    document.dispatchEvent(new CustomEvent("talos:categorychange", {
+                        detail: { categoria, titulo: nomesCategorias[categoria], selecionada: true }
+                    }));
+                    atualizarSlide(0);
+                }
+
+                botoesCategorias.forEach(botao => {
+                    botao.addEventListener("click", () => selecionarCategoria(botao.dataset.botaoCategoria || "fundamentos"));
+                });
+                botaoAnterior.addEventListener("click", () => atualizarSlide(indiceAtual - 1));
+                botaoProximo.addEventListener("click", () => atualizarSlide(indiceAtual + 1));
+                botoesTopicos.forEach(botao => {
                     botao.addEventListener("click", () => {
-                        botoes.forEach((b) => b.classList.toggle("ativo", b === botao));
-                        artigos.forEach((a) => { a.hidden = a.id !== botao.dataset.alvo; });
-                        painel.scrollTop = 0;
+                        if (!categoriaAtual) return;
+                        const primeiroSlide = slidesDaCategoria.findIndex(slide => slide.dataset.topico === botao.dataset.topico);
+                        if (primeiroSlide !== -1) atualizarSlide(primeiroSlide);
                     });
                 });
-            })();
-        </script>
-        <script>
-            (function () {
-                const botoes = document.querySelectorAll(".menu-item");
-                const artigos = document.querySelectorAll(".conteudo");
-                const painel = document.querySelector(".content");
 
-                botoes.forEach((botao) => {
-                    botao.addEventListener("click", () => {
-                        botoes.forEach((b) => b.classList.toggle("ativo", b === botao));
-                        artigos.forEach((a) => { a.hidden = a.id !== botao.dataset.alvo; });
-                        painel.scrollTop = 0;
-                    });
+                document.addEventListener("keydown", event => {
+                    const elemento = event.target;
+                    const digitando = elemento.matches("input, textarea, select, [contenteditable='true']");
+                    const modalAberto = Array.from(document.querySelectorAll(".fundo-modal")).some(modal => !modal.hidden);
+                    if (!categoriaAtual || digitando || modalAberto || event.altKey || event.ctrlKey || event.metaKey) return;
+                    if (event.key === "ArrowLeft") {
+                        event.preventDefault();
+                        atualizarSlide(indiceAtual - 1);
+                    } else if (event.key === "ArrowRight") {
+                        event.preventDefault();
+                        atualizarSlide(indiceAtual + 1);
+                    }
                 });
+                limparSelecao();
+
+                // Reabre o slide que estava selecionado antes de a página recarregar
+                try {
+                    const salvo = JSON.parse(sessionStorage.getItem("talosSlide") || "null");
+                    if (salvo && salvo.categoria) {
+                        selecionarCategoria(salvo.categoria);
+                        const indice = slidesDaCategoria.findIndex(slide =>
+                            slide.dataset.topico === salvo.topico &&
+                            slide.dataset.slide === String(salvo.slide)
+                        );
+                        if (indice > 0) atualizarSlide(indice);
+                    }
+                } catch (erro) {}
             })();
         </script>
         <script>

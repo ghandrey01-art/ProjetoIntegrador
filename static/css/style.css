@@ -19,9 +19,21 @@ body {
 
 :root {
     --largura-chat: clamp(18rem, 30vw, 30rem);
-    --largura-menu: 13rem;
-    --topo-paineis: calc(5vh + 65px);
-    --altura-paineis: calc(78vh - 65px);
+    --largura-menu: clamp(10rem, 16vw, 13rem);
+
+    /* Campo de mensagem */
+    --base-chat-input: 7vh;
+    --altura-chat-input: 5.5rem;
+
+    /* Faixa dos botões (Histórico / Chat novo): nunca encosta nos botões da conta */
+    --topo-acoes: max(7vh, calc(max(2vh, 8px) + 48px));
+
+    /* Painéis (conteúdos e chat): começam abaixo dos botões e terminam acima do campo de mensagem */
+    --topo-paineis: max(calc(5vh + 65px), calc(var(--topo-acoes) + 43px));
+    --altura-paineis: calc(
+        min(83vh, 100vh - var(--base-chat-input) - var(--altura-chat-input) - 4px)
+        - var(--topo-paineis)
+    );
 }
 
 .menu-conteudos,
@@ -286,11 +298,11 @@ body {
 .chatcontainer {
     position: fixed;
 
-    top: calc(5vh + 65px);
+    top: var(--topo-paineis);
     right: 2vw;
 
     width: clamp(18rem, 30vw, 30rem);
-    height: calc(78vh - 65px);
+    height: var(--altura-paineis);
 
     background-color: #858585;
     border-radius: 1.25rem;
@@ -357,7 +369,7 @@ body {
     position: fixed;
 
     right: 2vw;
-    bottom: 7vh;
+    bottom: var(--base-chat-input);
 
     width: clamp(18rem, 30vw, 30rem);
 
@@ -373,7 +385,7 @@ body {
 .chat textarea {
     width: 100%;
 
-    height: 5.5rem;
+    height: var(--altura-chat-input);
     max-height: 9rem;
 
     background-color: #858585;
@@ -514,7 +526,7 @@ body {
 .chat-acoes {
     position: fixed;
 
-    top: 7vh;
+    top: var(--topo-acoes);
     right: 2vw;
 
     width: clamp(18rem, 30vw, 30rem);
@@ -802,7 +814,7 @@ input#loginsenha {
 
 .botoes-conta {
     position: fixed;
-    top: 2vh;
+    top: max(2vh, 8px);
     right: 2vw;
     left: auto;
 
@@ -1117,7 +1129,7 @@ main > div:last-child > a {
     /* Botões */
 
     .chat-acoes {
-        top: 10px;
+        top: 62px;
 
         left: 10px;
         right: 10px;
@@ -1139,14 +1151,14 @@ main > div:last-child > a {
     /* Área de mensagens */
 
     .chatcontainer {
-        top: 70px;
+        top: 116px;
 
         left: 10px;
         right: 10px;
 
         width: auto;
 
-        height: calc(100dvh - 165px);
+        height: calc(100dvh - 211px);
 
         border-radius: 15px;
     }
@@ -1212,8 +1224,8 @@ main > div:last-child > a {
 @media (max-width: 380px) {
 
     .chatcontainer {
-        top: 70px;
-        height: calc(100dvh - 165px);
+        top: 116px;
+        height: calc(100dvh - 211px);
     }
 
     .abahistorico,
@@ -1227,5 +1239,369 @@ main > div:last-child > a {
 @media (max-width: 900px) {
     .contentcontainer {
         display: none;
+    }
+}
+
+/* Sumário e navegação dos slides de Fundamentos */
+.grupo-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-item {
+    padding: 9px 10px 9px 14px;
+}
+
+.menu-item-titulo,
+.menu-item-descricao {
+    display: block;
+}
+
+.menu-item-titulo {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.menu-item-descricao {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.35;
+    opacity: 0.78;
+}
+
+.menu-item.ativo .menu-item-descricao {
+    opacity: 1;
+}
+
+.slide-conteudo[hidden] {
+    display: none;
+}
+
+.slide-conteudo {
+    min-height: calc(100% - 82px);
+}
+
+.slide-categoria {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.75;
+}
+
+.slide-introducao {
+    font-size: 1.08rem;
+    font-weight: 500;
+}
+
+.destaque-conteudo {
+    margin: 22px 0;
+    padding: 16px 18px;
+    border-left: 4px solid #00c3ff;
+    border-radius: 0 10px 10px 0;
+    background: rgb(17 0 31 / 18%);
+}
+
+.destaque-conteudo p {
+    margin: 6px 0 0;
+}
+
+.navegacao-slides {
+    display: grid;
+    grid-template-columns: 1fr minmax(130px, 1.2fr) 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.navegacao-slides button {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #252b48;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navegacao-slides button:hover:not(:disabled) {
+    background: #39446e;
+    transform: translateY(-2px);
+}
+
+.navegacao-slides button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.slide-anterior {
+    justify-self: start;
+}
+
+.slide-proximo {
+    justify-self: end;
+}
+
+.progresso-slides {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.progresso-slides small {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 20%);
+}
+
+.barra-progresso span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #00c3ff;
+    transition: width 0.25s ease;
+}
+
+@media (max-width: 700px) {
+    .navegacao-slides {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .progresso-slides {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+}
+
+
+
+/* Navegação dos slides permanece fixa no rodapé do painel */
+.content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.slides-aula {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+}
+
+.slide-conteudo {
+    min-height: 100%;
+}
+
+.navegacao-slides {
+    flex: 0 0 auto;
+    margin-top: 0;
+    background-color: #858585;
+}
+
+
+/* Categoria selecionável do sumário */
+.categoria-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.categoria-item:hover {
+    background: rgb(255 255 255 / 8%);
+}
+
+.categoria-item.selecionado {
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+    box-shadow: inset 3px 0 0 #00c3ff;
+}
+
+.grupo-itens[hidden],
+.slides-aula[hidden],
+.navegacao-slides[hidden] {
+    display: none !important;
+}
+
+
+/* ===== Espaçamento e leitura dos slides ===== */
+.slides-aula {
+    padding-right: 10px;
+}
+
+.slide-conteudo {
+    max-width: 920px;
+    padding-bottom: 12px;
+}
+
+.slide-categoria {
+    margin-bottom: 14px;
+}
+
+.slide-conteudo h2 {
+    margin: 0 0 18px;
+    font-size: 1.85rem;
+    line-height: 1.25;
+}
+
+.slide-conteudo h3 {
+    margin: 30px 0 10px;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.slide-conteudo p {
+    margin: 0 0 16px;
+    font-size: 1.02rem;
+    line-height: 1.75;
+}
+
+.slide-conteudo .slide-introducao {
+    margin-bottom: 8px;
+    font-size: 1.12rem;
+    line-height: 1.7;
+}
+
+.slide-conteudo ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 6px;
+    padding: 0;
+}
+
+.slide-conteudo li {
+    padding: 12px 16px;
+    border-left: 3px solid #00c3ff;
+    border-radius: 0 10px 10px 0;
+    background: rgb(17 0 31 / 14%);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.slide-conteudo li strong {
+    color: #ffffff;
+}
+
+.destaque-conteudo {
+    margin: 32px 0 8px;
+    padding: 18px 22px;
+}
+
+.destaque-conteudo strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.destaque-conteudo p {
+    margin: 8px 0 0;
+}
+
+/* ===== Scroll invisível (continua funcionando) ===== */
+.slides-aula,
+.menu-conteudos,
+.content {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.slides-aula::-webkit-scrollbar,
+.menu-conteudos::-webkit-scrollbar,
+.content::-webkit-scrollbar {
+    display: none;
+}
+
+.slides-aula {
+    padding-right: 0;
+}
+
+/* ========================================
+   11. AJUSTES DE RESOLUÇÃO (sem mudar o visual)
+======================================== */
+
+/* Telas baixas (notebooks pequenos, janelas curtas, celular deitado) */
+@media (max-height: 520px) and (min-width: 601px) {
+    :root {
+        --base-chat-input: 12px;
+        --altura-chat-input: 3.5rem;
+    }
+}
+
+/* Modal "Minha conta" e "Alterar senha": o respiro de 100px não cabe em telas baixas */
+@media (max-height: 800px) {
+    .modal-conta {
+        padding-top: 70px;
+        padding-bottom: 60px;
+        max-height: 90vh;
+    }
+}
+
+/* Celulares */
+@media (max-width: 640px) {
+    .modal-conta {
+        padding: 64px 24px 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Botões da conta ficam na primeira linha, sem cobrir Histórico / Chat novo */
+    .botoes-conta {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+
+        gap: 8px;
+    }
+
+    .botoes-conta > button,
+    .botoes-conta a,
+    .botoes-conta form {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .botoes-conta .cadastro,
+    .botoes-conta .login,
+    .botoes-conta .minha-conta,
+    .botoes-conta .botao-sair {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+
+        padding: 10px 8px;
+
+        font-size: 13px;
     }
 }
